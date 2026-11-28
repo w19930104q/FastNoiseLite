@@ -1950,7 +1950,7 @@ impl FastNoiseLite {
         let mut distance1 = f32::MAX;
         let mut closest_hash = 0;
 
-        let cellular_jitter = 0.39614353 * self.cellular_jitter_modifier;
+        let cellular_jitter = 0.43701595 * self.cellular_jitter_modifier;
 
         let mut x_primed = (xr - 1).wrapping_mul(Self::PRIME_X);
         let y_primed_base = (yr - 1).wrapping_mul(Self::PRIME_Y);
@@ -1965,25 +1965,24 @@ impl FastNoiseLite {
                         let mut z_primed = z_primed_base;
 
                         for zi in zr - 1..=zr + 1 {
-                            let hash = Self::hash_3d(seed, x_primed, y_primed, z_primed);
-                            let idx = hash & (255 << 2);
+                            let hash_xy = Self::hash_2d(seed, x_primed, y_primed);
+                            let idx_xy = hash_xy & (255 << 1);
 
                             #[allow(clippy::unnecessary_cast)]
                             let vec_x = (xi as Float - x) as f32
-                                + Self::RAND_VECS_3D[idx as usize] * cellular_jitter;
+                                + Self::RAND_VECS_2D[idx_xy as usize] * cellular_jitter;
                             #[allow(clippy::unnecessary_cast)]
                             let vec_y = (yi as Float - y) as f32
-                                + Self::RAND_VECS_3D[(idx | 1) as usize] * cellular_jitter;
+                                + Self::RAND_VECS_2D[(idx_xy | 1) as usize] * cellular_jitter;
                             #[allow(clippy::unnecessary_cast)]
-                            let vec_z = (zi as Float - z) as f32
-                                + Self::RAND_VECS_3D[(idx | 2) as usize] * cellular_jitter;
+                            let vec_z = (zi as Float - z) as f32;
 
                             let new_distance = vec_x * vec_x + vec_y * vec_y + vec_z * vec_z;
 
                             distance1 = distance1.min(new_distance).max(distance0);
                             if new_distance < distance0 {
                                 distance0 = new_distance;
-                                closest_hash = hash;
+                                closest_hash = hash_xy;
                             }
                             z_primed = z_primed.wrapping_add(Self::PRIME_Z);
                         }
@@ -2000,18 +1999,17 @@ impl FastNoiseLite {
                         let mut z_primed = z_primed_base;
 
                         for zi in zr - 1..=zr + 1 {
-                            let hash = Self::hash_3d(seed, x_primed, y_primed, z_primed);
-                            let idx = hash & (255 << 2);
+                            let hash_xy = Self::hash_2d(seed, x_primed, y_primed);
+                            let idx_xy = hash_xy & (255 << 1);
 
                             #[allow(clippy::unnecessary_cast)]
                             let vec_x = (xi as Float - x) as f32
-                                + Self::RAND_VECS_3D[idx as usize] * cellular_jitter;
+                                + Self::RAND_VECS_2D[idx_xy as usize] * cellular_jitter;
                             #[allow(clippy::unnecessary_cast)]
                             let vec_y = (yi as Float - y) as f32
-                                + Self::RAND_VECS_3D[(idx | 1) as usize] * cellular_jitter;
+                                + Self::RAND_VECS_2D[(idx_xy | 1) as usize] * cellular_jitter;
                             #[allow(clippy::unnecessary_cast)]
-                            let vec_z = (zi as Float - z) as f32
-                                + Self::RAND_VECS_3D[(idx | 2) as usize] * cellular_jitter;
+                            let vec_z = (zi as Float - z) as f32;
 
                             let new_distance =
                                 FloatOps::abs(vec_x) + FloatOps::abs(vec_y) + FloatOps::abs(vec_z);
@@ -2019,7 +2017,7 @@ impl FastNoiseLite {
                             distance1 = distance1.min(new_distance).max(distance0);
                             if new_distance < distance0 {
                                 distance0 = new_distance;
-                                closest_hash = hash;
+                                closest_hash = hash_xy;
                             }
                             z_primed = z_primed.wrapping_add(Self::PRIME_Z);
                         }
@@ -2036,18 +2034,17 @@ impl FastNoiseLite {
                         let mut z_primed = z_primed_base;
 
                         for zi in zr - 1..=zr + 1 {
-                            let hash = Self::hash_3d(seed, x_primed, y_primed, z_primed);
-                            let idx = hash & (255 << 2);
+                            let hash_xy = Self::hash_2d(seed, x_primed, y_primed);
+                            let idx_xy = hash_xy & (255 << 1);
 
                             #[allow(clippy::unnecessary_cast)]
                             let vec_x = (xi as Float - x) as f32
-                                + Self::RAND_VECS_3D[idx as usize] * cellular_jitter;
+                                + Self::RAND_VECS_2D[idx_xy as usize] * cellular_jitter;
                             #[allow(clippy::unnecessary_cast)]
                             let vec_y = (yi as Float - y) as f32
-                                + Self::RAND_VECS_3D[(idx | 1) as usize] * cellular_jitter;
+                                + Self::RAND_VECS_2D[(idx_xy | 1) as usize] * cellular_jitter;
                             #[allow(clippy::unnecessary_cast)]
-                            let vec_z = (zi as Float - z) as f32
-                                + Self::RAND_VECS_3D[(idx | 2) as usize] * cellular_jitter;
+                            let vec_z = (zi as Float - z) as f32;
 
                             let new_distance = (FloatOps::abs(vec_x)
                                 + FloatOps::abs(vec_y)
@@ -2057,7 +2054,7 @@ impl FastNoiseLite {
                             distance1 = distance1.min(new_distance).max(distance0);
                             if new_distance < distance0 {
                                 distance0 = new_distance;
-                                closest_hash = hash;
+                                closest_hash = hash_xy;
                             }
                             z_primed = z_primed.wrapping_add(Self::PRIME_Z);
                         }

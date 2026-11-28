@@ -1589,7 +1589,7 @@ contains
     type(fnl_state), intent(in) :: state
     integer(c_int), intent(in), value :: seed
     real(fnl_float), intent(in), value :: x, y, z
-    integer(c_int) :: xr, yr, zr, x_primed, y_primed, z_primed, y_primed_base, z_primed_base, xi, yi, zi, hash, idx
+    integer(c_int) :: xr, yr, zr, x_primed, y_primed, z_primed, y_primed_base, z_primed_base, xi, yi, zi, hash_xy, idx_xy
     real(c_float) :: distance_0, distance_1, cellular_jitter, vec_x, vec_y, vec_z, new_distance, closest_hash
 
     xr = nint(x)
@@ -1600,7 +1600,7 @@ contains
     distance_1 = FLT_MAX
     closest_hash = 0
 
-    cellular_jitter = 0.39614353 * state%cellular_jitter_mod
+    cellular_jitter = 0.43701595 * state%cellular_jitter_mod
 
     x_primed = (xr - 1) * PRIME_X
     y_primed_base = (yr - 1) * PRIME_Y
@@ -1613,16 +1613,16 @@ contains
         do yi = yr - 1, yr + 1
           z_primed = z_primed_base
           do zi = zr - 1, zr + 1
-            hash = internal_fnl_hash_3d(seed, x_primed, y_primed, z_primed)
-            idx = and(hash, shiftl(255, 2))
-            vec_x = real(xi - x, c_float) + RAND_VECS_3D(idx + 1) * cellular_jitter
-            vec_y = real(yi - y, c_float) + RAND_VECS_3D(ior(idx, 1) + 1) * cellular_jitter
-            vec_z = real(zi - z, c_float) + RAND_VECS_3D(ior(idx, 2) + 1) * cellular_jitter
+            hash_xy = internal_fnl_hash_2d(seed, x_primed, y_primed)
+            idx_xy = and(hash_xy, shiftl(255, 1))
+            vec_x = real(xi - x, c_float) + RAND_VECS_2D(idx_xy + 1) * cellular_jitter
+            vec_y = real(yi - y, c_float) + RAND_VECS_2D(ior(idx_xy, 1) + 1) * cellular_jitter
+            vec_z = real(zi - z, c_float)
             new_distance = abs(vec_x) + abs(vec_y) + abs(vec_z)
             distance_1 = max(min(distance_1, new_distance), distance_0)
             if (new_distance < distance_0) then
               distance_0 = new_distance
-              closest_hash = hash
+              closest_hash = hash_xy
             end if
             z_primed = z_primed + PRIME_Z
           end do
@@ -1636,16 +1636,16 @@ contains
         do yi = yr - 1, yr + 1
           z_primed = z_primed_base
           do zi = zr - 1, zr + 1
-            hash = internal_fnl_hash_3d(seed, x_primed, y_primed, z_primed)
-            idx = and(hash, shiftl(255, 2))
-            vec_x = real(xi - x, c_float) + RAND_VECS_3D(idx + 1) * cellular_jitter
-            vec_y = real(yi - y, c_float) + RAND_VECS_3D(ior(idx, 1) + 1) * cellular_jitter
-            vec_z = real(zi - z, c_float) + RAND_VECS_3D(ior(idx, 2) + 1) * cellular_jitter
+            hash_xy = internal_fnl_hash_2d(seed, x_primed, y_primed)
+            idx_xy = and(hash_xy, shiftl(255, 1))
+            vec_x = real(xi - x, c_float) + RAND_VECS_2D(idx_xy + 1) * cellular_jitter
+            vec_y = real(yi - y, c_float) + RAND_VECS_2D(ior(idx_xy, 1) + 1) * cellular_jitter
+            vec_z = real(zi - z, c_float)
             new_distance = (abs(vec_x) + abs(vec_y) + abs(vec_z)) + (vec_x * vec_x + vec_y * vec_y + vec_z * vec_z)
             distance_1 = max(min(distance_1, new_distance), distance_0)
             if (new_distance < distance_0) then
               distance_0 = new_distance
-              closest_hash = hash
+              closest_hash = hash_xy
             end if
             z_primed = z_primed + PRIME_Z
           end do
@@ -1659,16 +1659,16 @@ contains
         do yi = yr - 1, yr + 1
           z_primed = z_primed_base
           do zi = zr - 1, zr + 1
-            hash = internal_fnl_hash_3d(seed, x_primed, y_primed, z_primed)
-            idx = and(hash, shiftl(255, 2))
-            vec_x = real(xi - x, c_float) + RAND_VECS_3D(idx + 1) * cellular_jitter
-            vec_y = real(yi - y, c_float) + RAND_VECS_3D(ior(idx, 1) + 1) * cellular_jitter
-            vec_z = real(zi - z, c_float) + RAND_VECS_3D(ior(idx, 2) + 1) * cellular_jitter
+            hash_xy = internal_fnl_hash_2d(seed, x_primed, y_primed)
+            idx_xy = and(hash_xy, shiftl(255, 1))
+            vec_x = real(xi - x, c_float) + RAND_VECS_2D(idx_xy + 1) * cellular_jitter
+            vec_y = real(yi - y, c_float) + RAND_VECS_2D(ior(idx_xy, 1) + 1) * cellular_jitter
+            vec_z = real(zi - z, c_float)
             new_distance = vec_x * vec_x + vec_y * vec_y + vec_z * vec_z
             distance_1 = max(min(distance_1, new_distance), distance_0)
             if (new_distance < distance_0) then
               distance_0 = new_distance
-              closest_hash = hash
+              closest_hash = hash_xy
             end if
             z_primed = z_primed + PRIME_Z
           end do

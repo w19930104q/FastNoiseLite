@@ -1620,7 +1620,7 @@ private:
         float distance1 = 1e10f;
         int closestHash = 0;
 
-        float cellularJitter = 0.39614353f * mCellularJitterModifier;
+        float cellularJitter = 0.43701595f * mCellularJitterModifier;
 
         int xPrimed = (xr - 1) * PrimeX;
         int yPrimedBase = (yr - 1) * PrimeY;
@@ -1640,12 +1640,13 @@ private:
 
                     for (int zi = zr - 1; zi <= zr + 1; zi++)
                     {
-                        int hash = Hash(seed, xPrimed, yPrimed, zPrimed);
-                        int idx = hash & (255 << 2);
+                        int hashXY = Hash(seed, xPrimed, yPrimed);
+                        int idxXY = hashXY & (255 << 1);
 
-                        float vecX = (float)(xi - x) + Lookup<float>::RandVecs3D[idx] * cellularJitter;
-                        float vecY = (float)(yi - y) + Lookup<float>::RandVecs3D[idx | 1] * cellularJitter;
-                        float vecZ = (float)(zi - z) + Lookup<float>::RandVecs3D[idx | 2] * cellularJitter;
+                        float vecX = (float)(xi - x) + Lookup<float>::RandVecs2D[idxXY] * cellularJitter;
+                        float vecY = (float)(yi - y) + Lookup<float>::RandVecs2D[idxXY | 1] * cellularJitter;
+
+                        float vecZ = (float)(zi - z);
 
                         float newDistance = vecX * vecX + vecY * vecY + vecZ * vecZ;
 
@@ -1653,7 +1654,7 @@ private:
                         if (newDistance < distance0)
                         {
                             distance0 = newDistance;
-                            closestHash = hash;
+                            closestHash = hashXY;
                         }
                         zPrimed += PrimeZ;
                     }
@@ -1673,12 +1674,13 @@ private:
 
                     for (int zi = zr - 1; zi <= zr + 1; zi++)
                     {
-                        int hash = Hash(seed, xPrimed, yPrimed, zPrimed);
-                        int idx = hash & (255 << 2);
+                        int hashXY = Hash(seed, xPrimed, yPrimed);
+                        int idxXY = hashXY & (255 << 1);
 
-                        float vecX = (float)(xi - x) + Lookup<float>::RandVecs3D[idx] * cellularJitter;
-                        float vecY = (float)(yi - y) + Lookup<float>::RandVecs3D[idx | 1] * cellularJitter;
-                        float vecZ = (float)(zi - z) + Lookup<float>::RandVecs3D[idx | 2] * cellularJitter;
+                        float vecX = (float)(xi - x) + Lookup<float>::RandVecs2D[idxXY] * cellularJitter;
+                        float vecY = (float)(yi - y) + Lookup<float>::RandVecs2D[idxXY | 1] * cellularJitter;
+
+                        float vecZ = (float)(zi - z);
 
                         float newDistance = FastAbs(vecX) + FastAbs(vecY) + FastAbs(vecZ);
 
@@ -1686,7 +1688,7 @@ private:
                         if (newDistance < distance0)
                         {
                             distance0 = newDistance;
-                            closestHash = hash;
+                            closestHash = hashXY;
                         }
                         zPrimed += PrimeZ;
                     }
@@ -1706,12 +1708,13 @@ private:
 
                     for (int zi = zr - 1; zi <= zr + 1; zi++)
                     {
-                        int hash = Hash(seed, xPrimed, yPrimed, zPrimed);
-                        int idx = hash & (255 << 2);
+                        int hashXY = Hash(seed, xPrimed, yPrimed);
+                        int idxXY = hashXY & (255 << 1);
 
-                        float vecX = (float)(xi - x) + Lookup<float>::RandVecs3D[idx] * cellularJitter;
-                        float vecY = (float)(yi - y) + Lookup<float>::RandVecs3D[idx | 1] * cellularJitter;
-                        float vecZ = (float)(zi - z) + Lookup<float>::RandVecs3D[idx | 2] * cellularJitter;
+                        float vecX = (float)(xi - x) + Lookup<float>::RandVecs2D[idxXY] * cellularJitter;
+                        float vecY = (float)(yi - y) + Lookup<float>::RandVecs2D[idxXY | 1] * cellularJitter;
+
+                        float vecZ = (float)(zi - z);
 
                         float newDistance = (FastAbs(vecX) + FastAbs(vecY) + FastAbs(vecZ)) + (vecX * vecX + vecY * vecY + vecZ * vecZ);
 
@@ -1719,7 +1722,7 @@ private:
                         if (newDistance < distance0)
                         {
                             distance0 = newDistance;
-                            closestHash = hash;
+                            closestHash = hashXY;
                         }
                         zPrimed += PrimeZ;
                     }

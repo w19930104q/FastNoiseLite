@@ -1749,7 +1749,7 @@ func singleCellular3D[T Float](state *State[T], seed int, x, y, z T) T {
 	dist1 = dist0
 
 	var closestHash uint32
-	jitter := 0.39614353 * state.CellularJitterMod
+	jitter := 0.43701595 * state.CellularJitterMod
 
 	xPrimed := (xr - 1) * primeX
 	yPrimedBase := (yr - 1) * primeY
@@ -1764,19 +1764,19 @@ func singleCellular3D[T Float](state *State[T], seed int, x, y, z T) T {
 				zPrimed := zPrimedBase
 
 				for zi := zr - 1; zi <= zr+1; zi++ {
-					hash := hash3D(seed, xPrimed, yPrimed, zPrimed)
-					idx := hash & (255 << 2)
+					hashXY := hash2D(seed, xPrimed, yPrimed)
+					idxXY := hashXY & (255 << 1)
 
-					vecX := (T(xi) - x) + T(randVecs3D[idx])*jitter
-					vecY := (T(yi) - y) + T(randVecs3D[idx|1])*jitter
-					vecZ := (T(zi) - z) + T(randVecs3D[idx|2])*jitter
+					vecX := (T(xi) - x) + T(randVecs2D[idxXY])*jitter
+					vecY := (T(yi) - y) + T(randVecs2D[idxXY|1])*jitter
+					vecZ := T(zi) - z
 
 					newDistance := vecX*vecX + vecY*vecY + vecZ*vecZ
 
 					dist1 = fastMax(fastMin(dist1, newDistance), dist0)
 					if newDistance < dist0 {
 						dist0 = newDistance
-						closestHash = hash
+						closestHash = hashXY
 					}
 					zPrimed += primeZ
 				}
@@ -1792,19 +1792,19 @@ func singleCellular3D[T Float](state *State[T], seed int, x, y, z T) T {
 				zPrimed := zPrimedBase
 
 				for zi := zr - 1; zi <= zr+1; zi++ {
-					hash := hash3D(seed, xPrimed, yPrimed, zPrimed)
-					idx := hash & (255 << 2)
+					hashXY := hash2D(seed, xPrimed, yPrimed)
+					idxXY := hashXY & (255 << 1)
 
-					vecX := (T(xi) - x) + T(randVecs3D[idx])*jitter
-					vecY := (T(yi) - y) + T(randVecs3D[idx|1])*jitter
-					vecZ := (T(zi) - z) + T(randVecs3D[idx|2])*jitter
+					vecX := (T(xi) - x) + T(randVecs2D[idxXY])*jitter
+					vecY := (T(yi) - y) + T(randVecs2D[idxXY|1])*jitter
+					vecZ := T(zi) - z
 
 					newDistance := fastAbs(vecX) + fastAbs(vecY) + fastAbs(vecZ)
 
 					dist1 = fastMax(fastMin(dist1, newDistance), dist0)
 					if newDistance < dist0 {
 						dist0 = newDistance
-						closestHash = hash
+						closestHash = hashXY
 					}
 					zPrimed += primeZ
 				}
@@ -1820,19 +1820,19 @@ func singleCellular3D[T Float](state *State[T], seed int, x, y, z T) T {
 				zPrimed := zPrimedBase
 
 				for zi := zr - 1; zi <= zr+1; zi++ {
-					hash := hash3D(seed, xPrimed, yPrimed, zPrimed)
-					idx := hash & (255 << 2)
+					hashXY := hash2D(seed, xPrimed, yPrimed)
+					idxXY := hashXY & (255 << 1)
 
-					vecX := (T(xi) - x) + T(randVecs3D[idx])*jitter
-					vecY := (T(yi) - y) + T(randVecs3D[idx|1])*jitter
-					vecZ := (T(zi) - z) + T(randVecs3D[idx|2])*jitter
+					vecX := (T(xi) - x) + T(randVecs2D[idxXY])*jitter
+					vecY := (T(yi) - y) + T(randVecs2D[idxXY|1])*jitter
+					vecZ := T(zi) - z
 
 					newDistance := (fastAbs(vecX) + fastAbs(vecY) + fastAbs(vecZ)) + (vecX*vecX + vecY*vecY + vecZ*vecZ)
 
 					dist1 = fastMax(fastMin(dist1, newDistance), dist0)
 					if newDistance < dist0 {
 						dist0 = newDistance
-						closestHash = hash
+						closestHash = hashXY
 					}
 					zPrimed += primeZ
 				}

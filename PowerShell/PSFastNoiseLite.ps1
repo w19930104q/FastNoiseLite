@@ -1787,7 +1787,7 @@ Class FastNoiseLite {
         [Int64]$ClosestHash     = 0
         [Single]$Distance0      = [Single]::MaxValue
         [Single]$Distance1      = [Single]::MaxValue
-        [Single]$CellularJitter = 0.39614353 * $this.CellularJitterModifier
+        [Single]$CellularJitter = 0.43701595 * $this.CellularJitterModifier
         [Int64]$XPrimed         = ($Xr - 1) * [FastNoiseLite]::PRIMEX
         [Int64]$YPrimedBase     = ($Yr - 1) * [FastNoiseLite]::PRIMEY
         [Int64]$ZPrimedBase     = ($Zr - 1) * [FastNoiseLite]::PRIMEZ
@@ -1801,17 +1801,17 @@ Class FastNoiseLite {
                         [Int64]$ZPrimed = $ZPrimedBase
 
                         For([Int64]$Zi = $Zr - 1; $Zi -LE $Zr; $Zi++) {
-                            [Int64]$AHash        = [FastNoiseLite]::Hash($ASeed, $XPrimed, $YPrimed, $ZPrimed)
-                            [Int64]$Idx          = $AHash -BAND (255 -SHL 2)
-                            [Single]$VecX        = ([Single]($Xi - $X) + [FastNoiseLite]::RANDVECS3D[$Idx] * $CellularJitter)
-                            [Single]$VecY        = ([Single]($Yi - $Y) + [FastNoiseLite]::RANDVECS3D[$Idx -BOR 1] * $CellularJitter)
-                            [Single]$VecZ        = ([Single]($Zi - $Z) + [FastNoiseLite]::RANDVECS3D[$Idx -BOR 2] * $CellularJitter)
+                            [Int64]$HashXY        = [FastNoiseLite]::Hash($ASeed, $XPrimed, $YPrimed)
+                            [Int64]$IdxXY         = $HashXY -BAND (255 -SHL 1)
+                            [Single]$VecX         = ([Single]($Xi - $X) + [FastNoiseLite]::RANDVECS2D[$IdxXY] * $CellularJitter)
+                            [Single]$VecY         = ([Single]($Yi - $Y) + [FastNoiseLite]::RANDVECS2D[$IdxXY -BOR 1] * $CellularJitter)
+                            [Single]$VecZ         = [Single]($Zi - $Z)
                             [Single]$NewDistance = $VecX * $VecX + $VecY * $VecY + $VecZ * $VecZ
 
                             $Distance1 = [FastNoiseLite]::FastMax([FastNoiseLite]::FastMin($Distance1, $NewDistance), $Distance0)
                             If($NewDistance -LT $Distance0) {
                                 $Distance0   = $NewDistance
-                                $ClosestHash = $AHash
+                                $ClosestHash = $HashXY
                             }
 
                             $ZPrimed += [FastNoiseLite]::PRIMEZ
@@ -1834,17 +1834,17 @@ Class FastNoiseLite {
                         [Int64]$ZPrimed = $ZPrimedBase
 
                         For([Int64]$Zi = $Zr - 1; $Zi -LE $Zr + 1; $Zi++) {
-                            [Int64]$AHash        = [FastNoiseLite]::Hash($ASeed, $XPrimed, $YPrimed, $ZPrimed)
-                            [Int64]$Idx          = $AHash -BAND (255 -SHL 2)
-                            [Single]$VecX        = ([Single]($Xi - $X) + [FastNoiseLite]::RANDVECS3D[$Idx] * $CellularJitter)
-                            [Single]$VecY        = ([Single]($Yi - $Y) + [FastNoiseLite]::RANDVECS3D[$Idx -BOR 1] * $CellularJitter)
-                            [Single]$VecZ        = ([Single]($Zi - $Z) + [FastNoiseLite]::RANDVECS3D[$Idx -BOR 2] * $CellularJitter)
+                            [Int64]$HashXY        = [FastNoiseLite]::Hash($ASeed, $XPrimed, $YPrimed)
+                            [Int64]$IdxXY         = $HashXY -BAND (255 -SHL 1)
+                            [Single]$VecX         = ([Single]($Xi - $X) + [FastNoiseLite]::RANDVECS2D[$IdxXY] * $CellularJitter)
+                            [Single]$VecY         = ([Single]($Yi - $Y) + [FastNoiseLite]::RANDVECS2D[$IdxXY -BOR 1] * $CellularJitter)
+                            [Single]$VecZ         = [Single]($Zi - $Z)
                             [Single]$NewDistance = [FastNoiseLite]::FastAbs($VecX) + [FastNoiseLite]::FastAbs($VecY) + [FastNoiseLite]::FastAbs($VecZ)
 
                             $Distance1 = [FastNoiseLite]::FastMax([FastNoiseLite]::FastMin($Distance1, $NewDistance), $Distance0)
                             If($NewDistance -LT $Distance0) {
                                 $Distance0   = $NewDistance
-                                $ClosestHash = $AHash
+                                $ClosestHash = $HashXY
                             }
 
                             $ZPrimed += [FastNoiseLite]::PRIMEZ
@@ -1867,11 +1867,11 @@ Class FastNoiseLite {
                         [Int64]$ZPrimed = $ZPrimedBase
 
                         For([Int64]$Zi = $Zr - 1; $Zi -LE $Zr + 1; $Zi++) {
-                            [Int64]$AHash        = [FastNoiseLite]::Hash($ASeed, $XPrimed, $YPrimed, $ZPrimed)
-                            [Int64]$Idx          = $AHash -BAND (255 -SHL 2)
-                            [Single]$VecX        = ([Single]($Xi - $X) + [FastNoiseLite]::RANDVECS3D[$Idx] * $CellularJitter)
-                            [Single]$VecY        = ([Single]($Yi - $Y) + [FastNoiseLite]::RANDVECS3D[$Idx -BOR 1] * $CellularJitter)
-                            [Single]$VecZ        = ([Single]($Zi - $Z) + [FastNoiseLite]::RANDVECS3D[$Idx -BOR 2] * $CellularJitter)
+                            [Int64]$HashXY        = [FastNoiseLite]::Hash($ASeed, $XPrimed, $YPrimed)
+                            [Int64]$IdxXY         = $HashXY -BAND (255 -SHL 1)
+                            [Single]$VecX         = ([Single]($Xi - $X) + [FastNoiseLite]::RANDVECS2D[$IdxXY] * $CellularJitter)
+                            [Single]$VecY         = ([Single]($Yi - $Y) + [FastNoiseLite]::RANDVECS2D[$IdxXY -BOR 1] * $CellularJitter)
+                            [Single]$VecZ         = [Single]($Zi - $Z)
                             [Single]$NewDistance = (
                                 [FastNoiseLite]::FastAbs($VecX) +
                                 [FastNoiseLite]::FastAbs($VecY) +
@@ -1885,7 +1885,7 @@ Class FastNoiseLite {
                             $Distance1 = [FastNoiseLite]::FastMax([FastNoiseLite]::FastMin($Distance1, $NewDistance), $Distance0)
                             If($NewDistance -LT $Distance0) {
                                 $Distance0   = $NewDistance
-                                $ClosestHash = $AHash
+                                $ClosestHash = $HashXY
                             }
 
                             $Zprimed += [FastNoiseLite]::PRIMEZ

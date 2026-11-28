@@ -1467,7 +1467,7 @@ var
    closestHash : Integer;
    xPrimed,yPrimedBase,yPrimed : Integer;
    xi,yi : integer;
-   hash,idx : integer;
+   hashXY,idxXY : integer;
    distance0,distance1 : Single;
    cellularJitter : Single;
    vecX,vecY,newDistance : Single;
@@ -1597,7 +1597,7 @@ var
    xPrimed,yPrimed,zPrimed,YPrimedBase,ZPrimedBase : Integer;
    cellularJitter : Single;
    xi,yi,zi : Integer;
-   hash,idx : integer;
+   hashXY,idxXY : integer;
    vecX,vecY,vecZ : Single;
    newDistance : Single;
 Begin
@@ -1609,7 +1609,7 @@ Begin
     distance1 := MaxSingle;
     closestHash := 0;
 
-    cellularJitter := 0.39614353 * state^.cellular_jitter_mod;
+    cellularJitter := 0.43701595 * state^.cellular_jitter_mod;
 
     xPrimed := (xr - 1) * PRIME_X;
     yPrimedBase := (yr - 1) * PRIME_Y;
@@ -1627,12 +1627,12 @@ Begin
 
                 for zi := zr - 1 to zr + 1 do
                 Begin
-                    hash := _fnlHash3D(seed, xPrimed, yPrimed, zPrimed);
-                    idx := hash and (255 shl 2);
+                    hashXY := _fnlHash2D(seed, xPrimed, yPrimed);
+                    idxXY := hashXY and (255 shl 1);
 
-                    vecX := (xi - x) + RAND_VECS_3D[idx] * cellularJitter;
-                    vecY := (yi - y) + RAND_VECS_3D[idx or 1] * cellularJitter;
-                    vecZ := (zi - z) + RAND_VECS_3D[idx or 2] * cellularJitter;
+                    vecX := (xi - x) + RAND_VECS_2D[idxXY] * cellularJitter;
+                    vecY := (yi - y) + RAND_VECS_2D[idxXY or 1] * cellularJitter;
+                    vecZ := (zi - z);
 
                     newDistance := vecX * vecX + vecY * vecY + vecZ * vecZ;
 
@@ -1640,7 +1640,7 @@ Begin
                     if (newDistance < distance0) then
                     Begin
                         distance0 := newDistance;
-                        closestHash := hash;
+                        closestHash := hashXY;
                     End;
                     zPrimed := zPrimed + PRIME_Z;
                 End;
@@ -1659,12 +1659,12 @@ Begin
 
                 for zi := zr - 1 to zr + 1 do
                 Begin
-                    hash := _fnlHash3D(seed, xPrimed, yPrimed, zPrimed);
-                    idx := hash and (255 shl 2);
+                    hashXY := _fnlHash2D(seed, xPrimed, yPrimed);
+                    idxXY := hashXY and (255 shl 1);
 
-                    vecX := (xi - x) + RAND_VECS_3D[idx] * cellularJitter;
-                    vecY := (yi - y) + RAND_VECS_3D[idx or 1] * cellularJitter;
-                    vecZ := (zi - z) + RAND_VECS_3D[idx or 2] * cellularJitter;
+                    vecX := (xi - x) + RAND_VECS_2D[idxXY] * cellularJitter;
+                    vecY := (yi - y) + RAND_VECS_2D[idxXY or 1] * cellularJitter;
+                    vecZ := (zi - z);
 
                     newDistance := Abs(vecX) + Abs(vecY) + Abs(vecZ);
 
@@ -1672,7 +1672,7 @@ Begin
                     if (newDistance < distance0) then
                     Begin
                         distance0 := newDistance;
-                        closestHash := hash;
+                        closestHash := hashXY;
                     End;
                     zPrimed := zPrimed + PRIME_Z;
                 End;
@@ -1691,12 +1691,12 @@ Begin
 
                 for zi := zr - 1 to zr + 1 do
                 Begin
-                    hash := _fnlHash3D(seed, xPrimed, yPrimed, zPrimed);
-                    idx := hash and (255 shl 2);
+                    hashXY := _fnlHash2D(seed, xPrimed, yPrimed);
+                    idxXY := hashXY and (255 shl 1);
 
-                    vecX := (xi - x) + RAND_VECS_3D[idx] * cellularJitter;
-                    vecY := (yi - y) + RAND_VECS_3D[idx or 1] * cellularJitter;
-                    vecZ := (zi - z) + RAND_VECS_3D[idx or 2] * cellularJitter;
+                    vecX := (xi - x) + RAND_VECS_2D[idxXY] * cellularJitter;
+                    vecY := (yi - y) + RAND_VECS_2D[idxXY or 1] * cellularJitter;
+                    vecZ := (zi - z);
 
                     newDistance := (Abs(vecX) + Abs(vecY) + Abs(vecZ)) + (vecX * vecX + vecY * vecY + vecZ * vecZ);
 
@@ -1704,7 +1704,7 @@ Begin
                     if (newDistance < distance0) then
                     Begin
                         distance0 := newDistance;
-                        closestHash := hash;
+                        closestHash := hashXY;
                     End;
                     zPrimed := zPrimed + PRIME_Z;
                 End;

@@ -1158,7 +1158,7 @@ float _fnlSingleCellular3D(fnl_state state, int seed, FNLfloat x, FNLfloat y, FN
     float distance1 = 1e10f;
     int closestHash = 0;
 
-    float cellularJitter = 0.39614353 * state.cellular_jitter_mod;
+    float cellularJitter = 0.43701595 * state.cellular_jitter_mod;
 
     int xPrimed = (xr - 1) * PRIME_X;
     int yPrimedBase = (yr - 1) * PRIME_Y;
@@ -1178,12 +1178,12 @@ float _fnlSingleCellular3D(fnl_state state, int seed, FNLfloat x, FNLfloat y, FN
 
                 for (int zi = zr - 1; zi <= zr + 1; zi++)
                 {
-                    int hash = _fnlHash3D(seed, xPrimed, yPrimed, zPrimed);
-                    int idx = hash & (255 << 2);
+                    int hashXY = _fnlHash2D(seed, xPrimed, yPrimed);
+                    int idxXY = hashXY & (255 << 1);
 
-                    float vecX = float(xi) - x + RAND_VECS_3D[idx] * cellularJitter;
-                    float vecY = float(yi) - y + RAND_VECS_3D[idx | 1] * cellularJitter;
-                    float vecZ = float(zi) - z + RAND_VECS_3D[idx | 2] * cellularJitter;
+                    float vecX = float(xi) - x + RAND_VECS_2D[idxXY] * cellularJitter;
+                    float vecY = float(yi) - y + RAND_VECS_2D[idxXY | 1] * cellularJitter;
+                    float vecZ = float(zi) - z;
 
                     float newDistance = _fnlFastAbs(vecX) + _fnlFastAbs(vecY) + _fnlFastAbs(vecZ);
 
@@ -1191,7 +1191,7 @@ float _fnlSingleCellular3D(fnl_state state, int seed, FNLfloat x, FNLfloat y, FN
                     if (newDistance < distance0)
                     {
                         distance0 = newDistance;
-                        closestHash = hash;
+                        closestHash = hashXY;
                     }
                     zPrimed += PRIME_Z;
                 }
@@ -1213,12 +1213,12 @@ float _fnlSingleCellular3D(fnl_state state, int seed, FNLfloat x, FNLfloat y, FN
 
                 for (int zi = zr - 1; zi <= zr + 1; zi++)
                 {
-                    int hash = _fnlHash3D(seed, xPrimed, yPrimed, zPrimed);
-                    int idx = hash & (255 << 2);
+                    int hashXY = _fnlHash2D(seed, xPrimed, yPrimed);
+                    int idxXY = hashXY & (255 << 1);
 
-                    float vecX = float(xi) - x + RAND_VECS_3D[idx] * cellularJitter;
-                    float vecY = float(yi) - y + RAND_VECS_3D[idx | 1] * cellularJitter;
-                    float vecZ = float(zi) - z + RAND_VECS_3D[idx | 2] * cellularJitter;
+                    float vecX = float(xi) - x + RAND_VECS_2D[idxXY] * cellularJitter;
+                    float vecY = float(yi) - y + RAND_VECS_2D[idxXY | 1] * cellularJitter;
+                    float vecZ = float(zi) - z;
 
                     float newDistance = (_fnlFastAbs(vecX) + _fnlFastAbs(vecY) + _fnlFastAbs(vecZ)) + (vecX * vecX + vecY * vecY + vecZ * vecZ);
 
@@ -1226,7 +1226,7 @@ float _fnlSingleCellular3D(fnl_state state, int seed, FNLfloat x, FNLfloat y, FN
                     if (newDistance < distance0)
                     {
                         distance0 = newDistance;
-                        closestHash = hash;
+                        closestHash = hashXY;
                     }
                     zPrimed += PRIME_Z;
                 }
@@ -1250,12 +1250,12 @@ float _fnlSingleCellular3D(fnl_state state, int seed, FNLfloat x, FNLfloat y, FN
 
                 for (int zi = zr - 1; zi <= zr + 1; zi++)
                 {
-                    int hash = _fnlHash3D(seed, xPrimed, yPrimed, zPrimed);
-                    int idx = hash & (255 << 2);
+                    int hashXY = _fnlHash2D(seed, xPrimed, yPrimed);
+                    int idxXY = hashXY & (255 << 1);
 
-                    float vecX = float(xi) - x + RAND_VECS_3D[idx] * cellularJitter;
-                    float vecY = float(yi) - y + RAND_VECS_3D[idx | 1] * cellularJitter;
-                    float vecZ = float(zi) - z + RAND_VECS_3D[idx | 2] * cellularJitter;
+                    float vecX = float(xi) - x + RAND_VECS_2D[idxXY] * cellularJitter;
+                    float vecY = float(yi) - y + RAND_VECS_2D[idxXY | 1] * cellularJitter;
+                    float vecZ = float(zi) - z;
 
                     float newDistance = vecX * vecX + vecY * vecY + vecZ * vecZ;
 
@@ -1263,7 +1263,7 @@ float _fnlSingleCellular3D(fnl_state state, int seed, FNLfloat x, FNLfloat y, FN
                     if (newDistance < distance0)
                     {
                         distance0 = newDistance;
-                        closestHash = hash;
+                        closestHash = hashXY;
                     }
                     zPrimed += PRIME_Z;
                 }

@@ -1679,7 +1679,7 @@ pub fn Noise(comptime Float: type) type {
             var dist1 = std.math.floatMax(Float);
             var closest_hash: i32 = 0;
 
-            const jitter = 0.39614353 * state.cellular_jitter_mod;
+            const jitter = 0.43701595 * state.cellular_jitter_mod;
             var x_primed: i32 = (xr - 1) *% prime_x;
             const y_primed_base = (yr - 1) *% prime_y;
             const z_primed_base = (zr - 1) *% prime_z;
@@ -1693,17 +1693,17 @@ pub fn Noise(comptime Float: type) type {
                         var z_primed = z_primed_base;
                         var zi = zr - 1;
                         while (zi <= zr + 1) : (zi += 1) {
-                            const hash = hash3D(seed, x_primed, y_primed, z_primed);
-                            const idx: usize = @intCast(hash & (255 << 2));
-                            const vx: Float = (@as(Float, @floatFromInt(xi)) - x) + rand_3d[idx] * jitter;
-                            const vy: Float = (@as(Float, @floatFromInt(yi)) - y) + rand_3d[idx | 1] * jitter;
-                            const vz: Float = (@as(Float, @floatFromInt(zi)) - z) + rand_3d[idx | 2] * jitter;
+                            const hash_xy = hash2D(seed, x_primed, y_primed);
+                            const idx_xy: usize = @intCast(hash_xy & (255 << 1));
+                            const vx: Float = (@as(Float, @floatFromInt(xi)) - x) + rand_2d[idx_xy] * jitter;
+                            const vy: Float = (@as(Float, @floatFromInt(yi)) - y) + rand_2d[idx_xy | 1] * jitter;
+                            const vz: Float = @as(Float, @floatFromInt(zi)) - z;
 
                             const new_dist = vx * vx + vy * vy + vz * vz;
                             dist1 = @max(@min(dist1, new_dist), dist0);
                             if (new_dist < dist0) {
                                 dist0 = new_dist;
-                                closest_hash = hash;
+                                closest_hash = hash_xy;
                             }
                             z_primed +%= prime_z;
                         }
@@ -1718,17 +1718,17 @@ pub fn Noise(comptime Float: type) type {
                         var z_primed = z_primed_base;
                         var zi = zr - 1;
                         while (zi <= zr + 1) : (zi += 1) {
-                            const hash = hash3D(seed, x_primed, y_primed, z_primed);
-                            const idx: usize = @intCast(hash & (255 << 2));
-                            const vx: Float = (@as(Float, @floatFromInt(xi)) - x) + rand_3d[idx] * jitter;
-                            const vy: Float = (@as(Float, @floatFromInt(yi)) - y) + rand_3d[idx | 1] * jitter;
-                            const vz: Float = (@as(Float, @floatFromInt(zi)) - z) + rand_3d[idx | 2] * jitter;
+                            const hash_xy = hash2D(seed, x_primed, y_primed);
+                            const idx_xy: usize = @intCast(hash_xy & (255 << 1));
+                            const vx: Float = (@as(Float, @floatFromInt(xi)) - x) + rand_2d[idx_xy] * jitter;
+                            const vy: Float = (@as(Float, @floatFromInt(yi)) - y) + rand_2d[idx_xy | 1] * jitter;
+                            const vz: Float = @as(Float, @floatFromInt(zi)) - z;
                             const new_dist = @abs(vx) + @abs(vy) + @abs(vz);
 
                             dist1 = @max(@min(dist1, new_dist), dist0);
                             if (new_dist < dist0) {
                                 dist0 = new_dist;
-                                closest_hash = hash;
+                                closest_hash = hash_xy;
                             }
                             z_primed +%= prime_z;
                         }
@@ -1743,17 +1743,17 @@ pub fn Noise(comptime Float: type) type {
                         var z_primed = z_primed_base;
                         var zi = zr - 1;
                         while (zi <= zr + 1) : (zi += 1) {
-                            const hash = hash3D(seed, x_primed, y_primed, z_primed);
-                            const idx: usize = @intCast(hash & (255 << 2));
-                            const vx: Float = (@as(Float, @floatFromInt(xi)) - x) + rand_3d[idx] * jitter;
-                            const vy: Float = (@as(Float, @floatFromInt(yi)) - y) + rand_3d[idx | 1] * jitter;
-                            const vz: Float = (@as(Float, @floatFromInt(zi)) - z) + rand_3d[idx | 2] * jitter;
+                            const hash_xy = hash2D(seed, x_primed, y_primed);
+                            const idx_xy: usize = @intCast(hash_xy & (255 << 1));
+                            const vx: Float = (@as(Float, @floatFromInt(xi)) - x) + rand_2d[idx_xy] * jitter;
+                            const vy: Float = (@as(Float, @floatFromInt(yi)) - y) + rand_2d[idx_xy | 1] * jitter;
+                            const vz: Float = @as(Float, @floatFromInt(zi)) - z;
 
                             const new_dist = (@abs(vx) + @abs(vy) + @abs(vz)) + (vx * vx + vy * vy + vz * vz);
                             dist1 = @max(@min(dist1, new_dist), dist0);
                             if (new_dist < dist0) {
                                 dist0 = new_dist;
-                                closest_hash = hash;
+                                closest_hash = hash_xy;
                             }
                             z_primed +%= prime_z;
                         }

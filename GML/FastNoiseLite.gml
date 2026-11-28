@@ -1730,13 +1730,13 @@ function FastNoiseLite(_seed) constructor {
 		var distance1 = infinity;
 		var closestHash = 0;
 
-		var cellularJitter = 0.39614353 * _CellularJitterModifier;
+		var cellularJitter = 0.43701595 * _CellularJitterModifier;
 
 		var xPrimed = (xr - 1) * _PrimeX;
 		var yPrimedBase = (yr - 1) * _PrimeY;
 		var zPrimedBase = (zr - 1) * _PrimeZ;
 		
-		var xi, yi, zi, yPrimed, zPrimed, hash, idx, vecX, vecY, vecZ, newDistance;
+		var xi, yi, zi, yPrimed, zPrimed, hashXY, idxXY, vecX, vecY, vecZ, newDistance;
 		
 		switch (_CellularDistanceFunction) {
 				case __CellularDistanceFunction.Euclidean:
@@ -1748,19 +1748,19 @@ function FastNoiseLite(_seed) constructor {
 							zPrimed = zPrimedBase;
 							
 							for (zi = zr - 1; zi <= zr + 1; zi++) {
-								hash = _HashR3(_seed, xPrimed, yPrimed, zPrimed);
-								idx = hash & (255 << 2);
+								hashXY = _HashR2(_seed, xPrimed, yPrimed);
+								idxXY = hashXY & (255 << 1);
 
-								vecX = xi - _x + _RandVecs3D[idx] * cellularJitter;
-								vecY = yi - _y + _RandVecs3D[idx | 1] * cellularJitter;
-								vecZ = zi - _z + _RandVecs3D[idx | 2] * cellularJitter;
+								vecX = xi - _x + _RandVecs2D[idxXY] * cellularJitter;
+								vecY = yi - _y + _RandVecs2D[idxXY | 1] * cellularJitter;
+								vecZ = zi - _z;
 
 								newDistance = vecX * vecX + vecY * vecY + vecZ * vecZ;
 
 								distance1 = max(min(distance1, newDistance), distance0);
 								if (newDistance < distance0) {
 										distance0 = newDistance;
-										closestHash = hash;
+										closestHash = hashXY;
 								}
 								zPrimed += _PrimeZ;
 							}
@@ -1777,19 +1777,19 @@ function FastNoiseLite(_seed) constructor {
 							zPrimed = zPrimedBase;
 							
 							for (zi = zr - 1; zi <= zr + 1; zi++) {
-								hash = _HashR3(_seed, xPrimed, yPrimed, zPrimed);
-								idx = hash & (255 << 2);
+								hashXY = _HashR2(_seed, xPrimed, yPrimed);
+								idxXY = hashXY & (255 << 1);
 								
-								vecX = xi - _x + _RandVecs3D[idx] * cellularJitter;
-								vecY = yi - _y + _RandVecs3D[idx | 1] * cellularJitter;
-								vecZ = zi - _z + _RandVecs3D[idx | 2] * cellularJitter;
+								vecX = xi - _x + _RandVecs2D[idxXY] * cellularJitter;
+								vecY = yi - _y + _RandVecs2D[idxXY | 1] * cellularJitter;
+								vecZ = zi - _z;
 								
 								newDistance = abs(vecX) + abs(vecY) + abs(vecZ);
 
 								distance1 = max(min(distance1, newDistance), distance0);
 								if (newDistance < distance0) {
 										distance0 = newDistance;
-										closestHash = hash;
+										closestHash = hashXY;
 								}
 								zPrimed += _PrimeZ;
 							}
@@ -1806,12 +1806,12 @@ function FastNoiseLite(_seed) constructor {
 							zPrimed = zPrimedBase;
 
 							for (zi = zr - 1; zi <= zr + 1; zi++) {
-								hash = _HashR3(_seed, xPrimed, yPrimed, zPrimed);
-								idx = hash & (255 << 2);
+								hashXY = _HashR2(_seed, xPrimed, yPrimed);
+								idxXY = hashXY & (255 << 1);
 
-								vecX = xi - _x + _RandVecs3D[idx] * cellularJitter;
-								vecY = yi - _y + _RandVecs3D[idx | 1] * cellularJitter;
-								vecZ = zi - _z + _RandVecs3D[idx | 2] * cellularJitter;
+								vecX = xi - _x + _RandVecs2D[idxXY] * cellularJitter;
+								vecY = yi - _y + _RandVecs2D[idxXY | 1] * cellularJitter;
+								vecZ = zi - _z;
 
 								newDistance =
 									abs(vecX) +
@@ -1822,7 +1822,7 @@ function FastNoiseLite(_seed) constructor {
 								distance1 = max(min(distance1, newDistance), distance0);
 								if (newDistance < distance0) {
 										distance0 = newDistance;
-										closestHash = hash;
+										closestHash = hashXY;
 								}
 								zPrimed += _PrimeZ;
 							}

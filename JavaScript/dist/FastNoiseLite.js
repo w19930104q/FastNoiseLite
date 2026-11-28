@@ -1280,7 +1280,7 @@ export default class FastNoiseLite {
         let distance0 = Number.MAX_VALUE;
         let distance1 = Number.MAX_VALUE;
         let closestHash = 0;
-        let cellularJitter = 0.39614353 * this._CellularJitterModifier;
+        let cellularJitter = 0.43701595 * this._CellularJitterModifier;
         let xPrimed = (xr - 1) * this._PrimeX;
         let yPrimedBase = (yr - 1) * this._PrimeY;
         let zPrimedBase = (zr - 1) * this._PrimeZ;
@@ -1292,16 +1292,16 @@ export default class FastNoiseLite {
                     for (let yi = yr - 1; yi <= yr + 1; yi++) {
                         let zPrimed = zPrimedBase;
                         for (let zi = zr - 1; zi <= zr + 1; zi++) {
-                            let hash = this._HashR3(seed, xPrimed, yPrimed, zPrimed);
-                            let idx = hash & (255 << 2);
-                            let vecX = xi - x + this._RandVecs3D[idx] * cellularJitter;
-                            let vecY = yi - y + this._RandVecs3D[idx | 1] * cellularJitter;
-                            let vecZ = zi - z + this._RandVecs3D[idx | 2] * cellularJitter;
+                            let hashXY = this._HashR2(seed, xPrimed, yPrimed);
+                            let idxXY = hashXY & (255 << 1);
+                            let vecX = xi - x + this._RandVecs2D[idxXY] * cellularJitter;
+                            let vecY = yi - y + this._RandVecs2D[idxXY | 1] * cellularJitter;
+                            let vecZ = zi - z;
                             let newDistance = vecX * vecX + vecY * vecY + vecZ * vecZ;
                             distance1 = Math.max(Math.min(distance1, newDistance), distance0);
                             if (newDistance < distance0) {
                                 distance0 = newDistance;
-                                closestHash = hash;
+                                closestHash = hashXY;
                             }
                             zPrimed += this._PrimeZ;
                         }
@@ -1316,16 +1316,16 @@ export default class FastNoiseLite {
                     for (let yi = yr - 1; yi <= yr + 1; yi++) {
                         let zPrimed = zPrimedBase;
                         for (let zi = zr - 1; zi <= zr + 1; zi++) {
-                            let hash = this._HashR3(seed, xPrimed, yPrimed, zPrimed);
-                            let idx = hash & (255 << 2);
-                            let vecX = xi - x + this._RandVecs3D[idx] * cellularJitter;
-                            let vecY = yi - y + this._RandVecs3D[idx | 1] * cellularJitter;
-                            let vecZ = zi - z + this._RandVecs3D[idx | 2] * cellularJitter;
+                            let hashXY = this._HashR2(seed, xPrimed, yPrimed);
+                            let idxXY = hashXY & (255 << 1);
+                            let vecX = xi - x + this._RandVecs2D[idxXY] * cellularJitter;
+                            let vecY = yi - y + this._RandVecs2D[idxXY | 1] * cellularJitter;
+                            let vecZ = zi - z;
                             let newDistance = Math.abs(vecX) + Math.abs(vecY) + Math.abs(vecZ);
                             distance1 = Math.max(Math.min(distance1, newDistance), distance0);
                             if (newDistance < distance0) {
                                 distance0 = newDistance;
-                                closestHash = hash;
+                                closestHash = hashXY;
                             }
                             zPrimed += this._PrimeZ;
                         }
@@ -1340,11 +1340,11 @@ export default class FastNoiseLite {
                     for (let yi = yr - 1; yi <= yr + 1; yi++) {
                         let zPrimed = zPrimedBase;
                         for (let zi = zr - 1; zi <= zr + 1; zi++) {
-                            let hash = this._HashR3(seed, xPrimed, yPrimed, zPrimed);
-                            let idx = hash & (255 << 2);
-                            let vecX = xi - x + this._RandVecs3D[idx] * cellularJitter;
-                            let vecY = yi - y + this._RandVecs3D[idx | 1] * cellularJitter;
-                            let vecZ = zi - z + this._RandVecs3D[idx | 2] * cellularJitter;
+                            let hashXY = this._HashR2(seed, xPrimed, yPrimed);
+                            let idxXY = hashXY & (255 << 1);
+                            let vecX = xi - x + this._RandVecs2D[idxXY] * cellularJitter;
+                            let vecY = yi - y + this._RandVecs2D[idxXY | 1] * cellularJitter;
+                            let vecZ = zi - z;
                             let newDistance = Math.abs(vecX) +
                                 Math.abs(vecY) +
                                 Math.abs(vecZ) +
@@ -1352,7 +1352,7 @@ export default class FastNoiseLite {
                             distance1 = Math.max(Math.min(distance1, newDistance), distance0);
                             if (newDistance < distance0) {
                                 distance0 = newDistance;
-                                closestHash = hash;
+                                closestHash = hashXY;
                             }
                             zPrimed += this._PrimeZ;
                         }

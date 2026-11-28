@@ -1414,7 +1414,7 @@ class Noise {
 		var distance1: Float = 1e10;
 		var closestHash: Int = 0;
 
-		var cellularJitter = 0.39614353 * cellularJitterModifier;
+		var cellularJitter = 0.43701595 * cellularJitterModifier;
 
 		var xPrimed: Int32 = (xr - 1) * PrimeX;
 		var yPrimedBase: Int32 = (yr - 1) * PrimeY;
@@ -1427,19 +1427,19 @@ class Noise {
 					for (yi in yr - 1...yr + 2) {
 						var zPrimed = zPrimedBase;
 						for (zi in zr - 1...zr + 2) {
-							var hash: Int = hash3D(seed, xPrimed, yPrimed, zPrimed);
-							var idx: Int = hash & (255 << 2);
+							var hashXY: Int = hash2D(seed, xPrimed, yPrimed);
+							var idxXY: Int = hashXY & (255 << 1);
 
-							var vecX: Float = (xi - x) + lookupRandVecs3D[idx] * cellularJitter;
-							var vecY: Float = (yi - y) + lookupRandVecs3D[idx | 1] * cellularJitter;
-							var vecZ: Float = (zi - z) + lookupRandVecs3D[idx | 2] * cellularJitter;
+							var vecX: Float = (xi - x) + lookupRandVecs2D[idxXY] * cellularJitter;
+							var vecY: Float = (yi - y) + lookupRandVecs2D[idxXY | 1] * cellularJitter;
+							var vecZ: Float = (zi - z);
 
 							var newDistance: Float = vecX * vecX + vecY * vecY + vecZ * vecZ;
 
 							distance1 = fastMax(fastMin(distance1, newDistance), distance0);
 							if (newDistance < distance0) {
 								distance0 = newDistance;
-								closestHash = hash;
+								closestHash = hashXY;
 							}
 							zPrimed += PrimeZ;
 						}
@@ -1453,19 +1453,19 @@ class Noise {
 					for (yi in yr - 1...yr + 2) {
 						var zPrimed = zPrimedBase;
 						for (zi in zr - 1...zr + 2) {
-							var hash: Int = hash3D(seed, xPrimed, yPrimed, zPrimed);
-							var idx: Int = hash & (255 << 2);
+							var hashXY: Int = hash2D(seed, xPrimed, yPrimed);
+							var idxXY: Int = hashXY & (255 << 1);
 
-							var vecX: Float = (xi - x) + lookupRandVecs3D[idx] * cellularJitter;
-							var vecY: Float = (yi - y) + lookupRandVecs3D[idx | 1] * cellularJitter;
-							var vecZ: Float = (zi - z) + lookupRandVecs3D[idx | 2] * cellularJitter;
+							var vecX: Float = (xi - x) + lookupRandVecs2D[idxXY] * cellularJitter;
+							var vecY: Float = (yi - y) + lookupRandVecs2D[idxXY | 1] * cellularJitter;
+							var vecZ: Float = (zi - z);
 
 							var newDistance: Float = fastAbs(vecX) + fastAbs(vecY) + fastAbs(vecZ);
 
 							distance1 = fastMax(fastMin(distance1, newDistance), distance0);
 							if (newDistance < distance0) {
 								distance0 = newDistance;
-								closestHash = hash;
+								closestHash = hashXY;
 							}
 							zPrimed += PrimeZ;
 						}
@@ -1479,12 +1479,12 @@ class Noise {
 					for (yi in yr - 1...yr + 2) {
 						var zPrimed = zPrimedBase;
 						for (zi in zr - 1...zr + 2) {
-							var hash: Int = hash3D(seed, xPrimed, yPrimed, zPrimed);
-							var idx: Int = hash & (255 << 2);
+							var hashXY: Int = hash2D(seed, xPrimed, yPrimed);
+							var idxXY: Int = hashXY & (255 << 1);
 
-							var vecX: Float = (xi - x) + lookupRandVecs3D[idx] * cellularJitter;
-							var vecY: Float = (yi - y) + lookupRandVecs3D[idx | 1] * cellularJitter;
-							var vecZ: Float = (zi - z) + lookupRandVecs3D[idx | 2] * cellularJitter;
+							var vecX: Float = (xi - x) + lookupRandVecs2D[idxXY] * cellularJitter;
+							var vecY: Float = (yi - y) + lookupRandVecs2D[idxXY | 1] * cellularJitter;
+							var vecZ: Float = (zi - z);
 
 							var newDistance = (fastAbs(
 								vecX
@@ -1493,7 +1493,7 @@ class Noise {
 							distance1 = fastMax(fastMin(distance1, newDistance), distance0);
 							if (newDistance < distance0) {
 								distance0 = newDistance;
-								closestHash = hash;
+								closestHash = hashXY;
 							}
 							zPrimed += PrimeZ;
 						}

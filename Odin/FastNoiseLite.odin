@@ -1284,7 +1284,7 @@ single_cellular_3d :: proc (state: FNL_State, seed: i32, x, y, z: FNL_Float) -> 
     distance1: f32 = math.F32_MAX
     closestHash: i32
 
-    cellularJitter: f64 = 0.39614353 * f64(state.cellular_jitter_mod)
+    cellularJitter: f64 = 0.43701595 * f64(state.cellular_jitter_mod)
 
     xPrimed := (xr - 1) * PRIME_X
     yPrimedBase := (yr - 1) * PRIME_Y
@@ -1302,19 +1302,19 @@ single_cellular_3d :: proc (state: FNL_State, seed: i32, x, y, z: FNL_Float) -> 
                 zPrimed := zPrimedBase
 
                 for zi := zr - 1; zi <= zr + 1; zi += 1 {
-                    hash := hash_3d(seed, xPrimed, yPrimed, zPrimed)
-                    idx := hash & (255 << 2)
+                    hashXY := hash_2d(seed, xPrimed, yPrimed)
+                    idxXY := hashXY & (255 << 1)
 
-                    vecX := f32(xi) - f32(x) + f32(RAND_VECS_3D[idx] * cellularJitter)
-                    vecY := f32(yi) - f32(y) + f32(RAND_VECS_3D[idx | 1] * cellularJitter)
-                    vecZ := f32(zi) - f32(z) + f32(RAND_VECS_3D[idx | 2] * cellularJitter)
+                    vecX := f32(xi) - f32(x) + f32(RAND_VECS_2D[idxXY] * cellularJitter)
+                    vecY := f32(yi) - f32(y) + f32(RAND_VECS_2D[idxXY | 1] * cellularJitter)
+                    vecZ := f32(zi) - f32(z)
 
                     newDistance := vecX * vecX + vecY * vecY + vecZ * vecZ
 
                     distance1 = math.max(math.min(distance1, newDistance), distance0)
                     if newDistance < distance0 {
                         distance0 = newDistance
-                        closestHash = hash
+                        closestHash = hashXY
                     }
                     zPrimed += PRIME_Z
                 }
@@ -1330,19 +1330,19 @@ single_cellular_3d :: proc (state: FNL_State, seed: i32, x, y, z: FNL_Float) -> 
                 zPrimed := zPrimedBase
 
                 for zi := zr - 1; zi <= zr + 1; zi += 1 {
-                    hash := hash_3d(seed, xPrimed, yPrimed, zPrimed)
-                    idx := hash & (255 << 2)
+                    hashXY := hash_2d(seed, xPrimed, yPrimed)
+                    idxXY := hashXY & (255 << 1)
 
-                    vecX := f32(xi) - f32(x) + f32(RAND_VECS_3D[idx] * cellularJitter)
-                    vecY := f32(yi) - f32(y) + f32(RAND_VECS_3D[idx | 1] * cellularJitter)
-                    vecZ := f32(zi) - f32(z) + f32(RAND_VECS_3D[idx | 2] * cellularJitter)
+                    vecX := f32(xi) - f32(x) + f32(RAND_VECS_2D[idxXY] * cellularJitter)
+                    vecY := f32(yi) - f32(y) + f32(RAND_VECS_2D[idxXY | 1] * cellularJitter)
+                    vecZ := f32(zi) - f32(z)
 
                     newDistance := math.abs(vecX) + math.abs(vecY) + math.abs(vecZ)
 
                     distance1 = math.max(math.min(distance1, newDistance), distance0)
                     if newDistance < distance0 {
                         distance0 = newDistance
-                        closestHash = hash
+                        closestHash = hashXY
                     }
                     zPrimed += PRIME_Z
                 }
@@ -1358,19 +1358,19 @@ single_cellular_3d :: proc (state: FNL_State, seed: i32, x, y, z: FNL_Float) -> 
                 zPrimed := zPrimedBase
 
                 for zi := zr - 1; zi <= zr + 1; zi += 1 {
-                    hash := hash_3d(seed, xPrimed, yPrimed, zPrimed)
-                    idx := hash & (255 << 2)
+                    hashXY := hash_2d(seed, xPrimed, yPrimed)
+                    idxXY := hashXY & (255 << 1)
 
-                    vecX := f32(xi) - f32(x) + f32(RAND_VECS_3D[idx] * cellularJitter)
-                    vecY := f32(yi) - f32(y) + f32(RAND_VECS_3D[idx | 1] * cellularJitter)
-                    vecZ := f32(zi) - f32(z) + f32(RAND_VECS_3D[idx | 2] * cellularJitter)
+                    vecX := f32(xi) - f32(x) + f32(RAND_VECS_2D[idxXY] * cellularJitter)
+                    vecY := f32(yi) - f32(y) + f32(RAND_VECS_2D[idxXY | 1] * cellularJitter)
+                    vecZ := f32(zi) - f32(z)
 
                     newDistance := (math.abs(vecX) + math.abs(vecY) + math.abs(vecZ)) + (vecX * vecX + vecY * vecY + vecZ * vecZ)
 
                     distance1 = math.max(math.min(distance1, newDistance), distance0)
                     if newDistance < distance0 {
                         distance0 = newDistance
-                        closestHash = hash
+                        closestHash = hashXY
                     }
                     zPrimed += PRIME_Z
                 }
