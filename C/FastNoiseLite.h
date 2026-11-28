@@ -721,21 +721,9 @@ static void _fnlTransformNoiseCoordinate3D(const fnl_state *state, FNLfloat *x, 
 
 static void _fnlTransformDomainWarpCoordinate2D(const fnl_state *state, FNLfloat *x, FNLfloat *y)
 {
-    switch (state->domain_warp_type)
-    {
-    case FNL_DOMAIN_WARP_OPENSIMPLEX2:
-    case FNL_DOMAIN_WARP_OPENSIMPLEX2_REDUCED:
-    {
-        const FNLfloat SQRT3 = (FNLfloat)1.7320508075688772935274463415059;
-        const FNLfloat F2 = 0.5f * (SQRT3 - 1);
-        FNLfloat t = (*x + *y) * F2;
-        *x += t;
-        *y += t;
-    }
-    break;
-    default:
-        break;
-    }
+    (void)state;
+    (void)x;
+    (void)y;
 }
 
 static void _fnlTransformDomainWarpCoordinate3D(const fnl_state *state, FNLfloat *x, FNLfloat *y, FNLfloat *z)
@@ -763,21 +751,7 @@ static void _fnlTransformDomainWarpCoordinate3D(const fnl_state *state, FNLfloat
     }
     break;
     default:
-        switch (state->domain_warp_type)
-        {
-        case FNL_DOMAIN_WARP_OPENSIMPLEX2:
-        case FNL_DOMAIN_WARP_OPENSIMPLEX2_REDUCED:
-        {
-            const FNLfloat R3 = (FNLfloat)(2.0 / 3.0);
-            FNLfloat r = (*x + *y + *z) * R3; // Rotation, not skew
-            *x = r - *x;
-            *y = r - *y;
-            *z = r - *z;
-        }
         break;
-        default:
-            break;
-        }
     }
 }
 
@@ -2134,12 +2108,12 @@ static void _fnlSingleDomainWarpSimplexGradient(int seed, float warpAmp, float f
     x *= frequency;
     y *= frequency;
 
-    /*
-     * --- Skew moved to TransformNoiseCoordinate method ---
-     * const FNLfloat F2 = 0.5f * (SQRT3 - 1);
-     * FNLfloat s = (x + y) * F2;
-     * x += s; y += s;
-     */
+    {
+        const FNLfloat F2 = 0.5f * (SQRT3 - 1);
+        FNLfloat s = (x + y) * F2;
+        x += s;
+        y += s;
+    }
 
     int i = _fnlFastFloor(x);
     int j = _fnlFastFloor(y);
@@ -2229,12 +2203,13 @@ static void _fnlSingleDomainWarpOpenSimplex2Gradient(int seed, float warpAmp, fl
     y *= frequency;
     z *= frequency;
 
-    /*
-     * --- Rotation moved to TransformDomainWarpCoordinate method ---
-     * const FNLfloat R3 = (FNLfloat)(2.0 / 3.0);
-     * FNLfloat r = (x + y + z) * R3; // Rotation, not skew
-     * x = r - x; y = r - y; z = r - z;
-     */
+    {
+        const FNLfloat R3 = (FNLfloat)(2.0 / 3.0);
+        FNLfloat r = (x + y + z) * R3;
+        x = r - x;
+        y = r - y;
+        z = r - z;
+    }
 
     int i = _fnlFastRound(x);
     int j = _fnlFastRound(y);

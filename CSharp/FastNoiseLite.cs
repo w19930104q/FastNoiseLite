@@ -140,7 +140,7 @@ public class FastNoiseLite
     private float mCellularJitterModifier = 1.0f;
 
     private DomainWarpType mDomainWarpType = DomainWarpType.OpenSimplex2;
-    private TransformType3D mWarpTransformType3D = TransformType3D.DefaultOpenSimplex2;
+    private TransformType3D mWarpTransformType3D = TransformType3D.None;
     private float mDomainWarpAmp = 1.0f;
 
     /// <summary>
@@ -811,15 +811,6 @@ public class FastNoiseLite
                     y += xz * (FNLfloat)0.577350269189626;
                 }
                 break;
-            case TransformType3D.DefaultOpenSimplex2:
-                {
-                    const FNLfloat R3 = (FNLfloat)(2.0 / 3.0);
-                    FNLfloat r = (x + y + z) * R3; // Rotation, not skew
-                    x = r - x;
-                    y = r - y;
-                    z = r - z;
-                }
-                break;
             default:
                 break;
         }
@@ -856,20 +847,6 @@ public class FastNoiseLite
     [MethodImpl(INLINE)]
     private void TransformDomainWarpCoordinate(ref FNLfloat x, ref FNLfloat y)
     {
-        switch (mDomainWarpType)
-        {
-            case DomainWarpType.OpenSimplex2:
-            case DomainWarpType.OpenSimplex2Reduced:
-            {
-                const FNLfloat SQRT3 = (FNLfloat)1.7320508075688772935274463415059;
-                const FNLfloat F2 = 0.5f * (SQRT3 - 1);
-                FNLfloat t = (x + y) * F2;
-                x += t; y += t;
-            }
-            break;
-            default:
-                break;
-        }
     }
 
     [MethodImpl(INLINE)]
@@ -896,15 +873,6 @@ public class FastNoiseLite
                     y += xz * (FNLfloat)0.577350269189626;
                 }
                 break;
-            case TransformType3D.DefaultOpenSimplex2:
-                {
-                    const FNLfloat R3 = (FNLfloat)(2.0 / 3.0);
-                    FNLfloat r = (x + y + z) * R3; // Rotation, not skew
-                    x = r - x;
-                    y = r - y;
-                    z = r - z;
-                }
-                break;
             default:
                 break;
         }
@@ -925,7 +893,7 @@ public class FastNoiseLite
                 {
                     case DomainWarpType.OpenSimplex2:
                     case DomainWarpType.OpenSimplex2Reduced:
-                        mWarpTransformType3D = TransformType3D.DefaultOpenSimplex2;
+                        mWarpTransformType3D = TransformType3D.None;
                         break;
                     default:
                         mWarpTransformType3D = TransformType3D.None;
@@ -2295,12 +2263,12 @@ public class FastNoiseLite
         x *= frequency;
         y *= frequency;
 
-        /*
-         * --- Skew moved to TransformNoiseCoordinate method ---
-         * const FNfloat F2 = 0.5f * (SQRT3 - 1);
-         * FNfloat s = (x + y) * F2;
-         * x += s; y += s;
-        */
+        {
+            const float F2 = 0.5f * (SQRT3 - 1);
+            float s = (float)(x + y) * F2;
+            x += s;
+            y += s;
+        }
 
         int i = FastFloor(x);
         int j = FastFloor(y);
@@ -2390,12 +2358,13 @@ public class FastNoiseLite
         y *= frequency;
         z *= frequency;
 
-        /*
-         * --- Rotation moved to TransformDomainWarpCoordinate method ---
-         * const FNfloat R3 = (FNfloat)(2.0 / 3.0);
-         * FNfloat r = (x + y + z) * R3; // Rotation, not skew
-         * x = r - x; y = r - y; z = r - z;
-        */
+        {
+            const FNLfloat R3 = (FNLfloat)(2.0 / 3.0);
+            FNLfloat r = (x + y + z) * R3;
+            x = r - x;
+            y = r - y;
+            z = r - z;
+        }
 
         int i = FastRound(x);
         int j = FastRound(y);
