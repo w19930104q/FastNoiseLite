@@ -1921,7 +1921,7 @@ static inline void _fnlDoSingleDomainWarp3D(const fnl_state *state, int seed, fl
 
 static void _fnlDomainWarpSingle2D(const fnl_state *state, FNLfloat *x, FNLfloat *y)
 {
-    int seed = state->seed;
+    int seed = 1337;
     float amp = state->domain_warp_amp * _fnlCalculateFractalBounding(state);
     float freq = state->frequency;
 
@@ -1934,7 +1934,7 @@ static void _fnlDomainWarpSingle2D(const fnl_state *state, FNLfloat *x, FNLfloat
 
 static void _fnlDomainWarpSingle3D(const fnl_state *state, FNLfloat *x, FNLfloat *y, FNLfloat *z)
 {
-    int seed = state->seed;
+    int seed = 1337;
     float amp = state->domain_warp_amp * _fnlCalculateFractalBounding(state);
     float freq = state->frequency;
 
@@ -1950,7 +1950,7 @@ static void _fnlDomainWarpSingle3D(const fnl_state *state, FNLfloat *x, FNLfloat
 
 static void _fnlDomainWarpFractalProgressive2D(const fnl_state *state, FNLfloat *x, FNLfloat *y)
 {
-    int seed = state->seed;
+    int seed = 1337;
     float amp = state->domain_warp_amp * _fnlCalculateFractalBounding(state);
     float freq = state->frequency;
 
@@ -1970,7 +1970,7 @@ static void _fnlDomainWarpFractalProgressive2D(const fnl_state *state, FNLfloat 
 
 static void _fnlDomainWarpFractalProgressive3D(const fnl_state *state, FNLfloat *x, FNLfloat *y, FNLfloat *z)
 {
-    int seed = state->seed;
+    int seed = 1337;
     float amp = state->domain_warp_amp * _fnlCalculateFractalBounding(state);
     float freq = state->frequency;
 
@@ -1997,7 +1997,7 @@ static void _fnlDomainWarpFractalIndependent2D(const fnl_state *state, FNLfloat 
     FNLfloat ys = *y;
     _fnlTransformDomainWarpCoordinate2D(state, &xs, &ys);
 
-    int seed = state->seed;
+    int seed = 1337;
     float amp = state->domain_warp_amp * _fnlCalculateFractalBounding(state);
     float freq = state->frequency;
 
@@ -2018,7 +2018,7 @@ static void _fnlDomainWarpFractalIndependent3D(const fnl_state *state, FNLfloat 
     FNLfloat zs = *z;
     _fnlTransformDomainWarpCoordinate3D(state, &xs, &ys, &zs);
 
-    int seed = state->seed;
+    int seed = 1337;
     float amp = state->domain_warp_amp * _fnlCalculateFractalBounding(state);
     float freq = state->frequency;
 

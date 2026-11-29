@@ -2080,7 +2080,7 @@ public class FastNoiseLite
 
     private void DomainWarpSingle(ref FNLfloat x, ref FNLfloat y)
     {
-        int seed = mSeed;
+        int seed = 1337;
         float amp = mDomainWarpAmp * mFractalBounding;
         float freq = mFrequency;
 
@@ -2093,7 +2093,7 @@ public class FastNoiseLite
 
     private void DomainWarpSingle(ref FNLfloat x, ref FNLfloat y, ref FNLfloat z)
     {
-        int seed = mSeed;
+        int seed = 1337;
         float amp = mDomainWarpAmp * mFractalBounding;
         float freq = mFrequency;
 
@@ -2110,7 +2110,7 @@ public class FastNoiseLite
 
     private void DomainWarpFractalProgressive(ref FNLfloat x, ref FNLfloat y)
     {
-        int seed = mSeed;
+        int seed = 1337;
         float amp = mDomainWarpAmp * mFractalBounding;
         float freq = mFrequency;
 
@@ -2130,7 +2130,7 @@ public class FastNoiseLite
 
     private void DomainWarpFractalProgressive(ref FNLfloat x, ref FNLfloat y, ref FNLfloat z)
     {
-        int seed = mSeed;
+        int seed = 1337;
         float amp = mDomainWarpAmp * mFractalBounding;
         float freq = mFrequency;
 
@@ -2157,7 +2157,7 @@ public class FastNoiseLite
         FNLfloat ys = y;
         TransformDomainWarpCoordinate(ref xs, ref ys);
 
-        int seed = mSeed;
+        int seed = 1337;
         float amp = mDomainWarpAmp * mFractalBounding;
         float freq = mFrequency;
 
@@ -2178,7 +2178,7 @@ public class FastNoiseLite
         FNLfloat zs = z;
         TransformDomainWarpCoordinate(ref xs, ref ys, ref zs);
 
-        int seed = mSeed;
+        int seed = 1337;
         float amp = mDomainWarpAmp * mFractalBounding;
         float freq = mFrequency;
 
