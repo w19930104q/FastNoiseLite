@@ -1700,7 +1700,7 @@ public class FastNoiseLite
         float distance1 = float.MaxValue;
         int closestHash = 0;
 
-        float cellularJitter = 0.39614353f * mCellularJitterModifier;
+        float cellularJitter = 0.43701595f * mCellularJitterModifier;
 
         int xPrimed = (xr - 1) * PrimeX;
         int yPrimedBase = (yr - 1) * PrimeY;
@@ -1720,12 +1720,15 @@ public class FastNoiseLite
 
                         for (int zi = zr - 1; zi <= zr + 1; zi++)
                         {
-                            int hash = Hash(seed, xPrimed, yPrimed, zPrimed);
-                            int idx = hash & (255 << 2);
+                            int hash2D = Hash(seed, xPrimed, yPrimed);
+                            int idx2D = hash2D & (255 << 1);
 
-                            float vecX = (float)(xi - x) + RandVecs3D[idx] * cellularJitter;
-                            float vecY = (float)(yi - y) + RandVecs3D[idx | 1] * cellularJitter;
-                            float vecZ = (float)(zi - z) + RandVecs3D[idx | 2] * cellularJitter;
+                            float vecX = (float)(xi - x) + RandVecs2D[idx2D] * cellularJitter;
+                            float vecY = (float)(yi - y) + RandVecs2D[idx2D | 1] * cellularJitter;
+
+                            int hashZ = hash2D ^ zPrimed;
+                            int idxZ = hashZ & (255 << 1);
+                            float vecZ = (float)(zi - z) + RandVecs2D[idxZ] * cellularJitter;
 
                             float newDistance = vecX * vecX + vecY * vecY + vecZ * vecZ;
 
@@ -1753,12 +1756,15 @@ public class FastNoiseLite
 
                         for (int zi = zr - 1; zi <= zr + 1; zi++)
                         {
-                            int hash = Hash(seed, xPrimed, yPrimed, zPrimed);
-                            int idx = hash & (255 << 2);
+                            int hash2D = Hash(seed, xPrimed, yPrimed);
+                            int idx2D = hash2D & (255 << 1);
 
-                            float vecX = (float)(xi - x) + RandVecs3D[idx] * cellularJitter;
-                            float vecY = (float)(yi - y) + RandVecs3D[idx | 1] * cellularJitter;
-                            float vecZ = (float)(zi - z) + RandVecs3D[idx | 2] * cellularJitter;
+                            float vecX = (float)(xi - x) + RandVecs2D[idx2D] * cellularJitter;
+                            float vecY = (float)(yi - y) + RandVecs2D[idx2D | 1] * cellularJitter;
+
+                            int hashZ = hash2D ^ zPrimed;
+                            int idxZ = hashZ & (255 << 1);
+                            float vecZ = (float)(zi - z) + RandVecs2D[idxZ] * cellularJitter;
 
                             float newDistance = FastAbs(vecX) + FastAbs(vecY) + FastAbs(vecZ);
 
@@ -1786,12 +1792,15 @@ public class FastNoiseLite
 
                         for (int zi = zr - 1; zi <= zr + 1; zi++)
                         {
-                            int hash = Hash(seed, xPrimed, yPrimed, zPrimed);
-                            int idx = hash & (255 << 2);
+                            int hash2D = Hash(seed, xPrimed, yPrimed);
+                            int idx2D = hash2D & (255 << 1);
 
-                            float vecX = (float)(xi - x) + RandVecs3D[idx] * cellularJitter;
-                            float vecY = (float)(yi - y) + RandVecs3D[idx | 1] * cellularJitter;
-                            float vecZ = (float)(zi - z) + RandVecs3D[idx | 2] * cellularJitter;
+                            float vecX = (float)(xi - x) + RandVecs2D[idx2D] * cellularJitter;
+                            float vecY = (float)(yi - y) + RandVecs2D[idx2D | 1] * cellularJitter;
+
+                            int hashZ = hash2D ^ zPrimed;
+                            int idxZ = hashZ & (255 << 1);
+                            float vecZ = (float)(zi - z) + RandVecs2D[idxZ] * cellularJitter;
 
                             float newDistance = (FastAbs(vecX) + FastAbs(vecY) + FastAbs(vecZ)) + (vecX * vecX + vecY * vecY + vecZ * vecZ);
 

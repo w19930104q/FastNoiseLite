@@ -54,7 +54,6 @@
 //
 
 
-
 /**
 	* @description FastNoiseLite Lite is an extremely portable open source noise generation library with a large selection of noise algorithms
 	* @author tinkerer_red, stormy482, Jordan Peck
@@ -1628,7 +1627,7 @@ function FastNoiseLite(_seed) constructor {
 							distance1 = max(min(distance1, newDistance), distance0);
 							if (newDistance < distance0) {
 									distance0 = newDistance;
-									closestHash = hash;
+									closestHash = hash2D;
 							}
 							yPrimed += _PrimeY;
 						}
@@ -1651,7 +1650,7 @@ function FastNoiseLite(_seed) constructor {
 							distance1 = max(min(distance1, newDistance), distance0);
 							if (newDistance < distance0) {
 									distance0 = newDistance;
-									closestHash = hash;
+									closestHash = hash2D;
 							}
 							yPrimed += _PrimeY;
 						}
@@ -1674,7 +1673,7 @@ function FastNoiseLite(_seed) constructor {
 							distance1 = max(min(distance1, newDistance), distance0);
 							if (newDistance < distance0) {
 									distance0 = newDistance;
-									closestHash = hash;
+									closestHash = hash2D;
 							}
 							yPrimed += _PrimeY;
 						}
@@ -1730,13 +1729,13 @@ function FastNoiseLite(_seed) constructor {
 		var distance1 = infinity;
 		var closestHash = 0;
 
-		var cellularJitter = 0.39614353 * _CellularJitterModifier;
+		var cellularJitter = 0.43701595 * _CellularJitterModifier;
 
 		var xPrimed = (xr - 1) * _PrimeX;
 		var yPrimedBase = (yr - 1) * _PrimeY;
 		var zPrimedBase = (zr - 1) * _PrimeZ;
 		
-		var xi, yi, zi, yPrimed, zPrimed, hash, idx, vecX, vecY, vecZ, newDistance;
+		var xi, yi, zi, yPrimed, zPrimed, hash2D, idx2D, hashZ, idxZ, vecX, vecY, vecZ, newDistance;
 		
 		switch (_CellularDistanceFunction) {
 				case __CellularDistanceFunction.Euclidean:
@@ -1748,19 +1747,22 @@ function FastNoiseLite(_seed) constructor {
 							zPrimed = zPrimedBase;
 							
 							for (zi = zr - 1; zi <= zr + 1; zi++) {
-								hash = _HashR3(_seed, xPrimed, yPrimed, zPrimed);
-								idx = hash & (255 << 2);
+								hash2D = _HashR2(_seed, xPrimed, yPrimed);
+								idx2D = hash2D & (255 << 1);
 
-								vecX = xi - _x + _RandVecs3D[idx] * cellularJitter;
-								vecY = yi - _y + _RandVecs3D[idx | 1] * cellularJitter;
-								vecZ = zi - _z + _RandVecs3D[idx | 2] * cellularJitter;
+								vecX = xi - _x + _RandVecs2D[idx2D] * cellularJitter;
+								vecY = yi - _y + _RandVecs2D[idx2D | 1] * cellularJitter;
+
+								hashZ = hash2D ^ zPrimed;
+								idxZ = hashZ & (255 << 1);
+								vecZ = zi - _z + _RandVecs2D[idxZ] * cellularJitter;
 
 								newDistance = vecX * vecX + vecY * vecY + vecZ * vecZ;
 
 								distance1 = max(min(distance1, newDistance), distance0);
 								if (newDistance < distance0) {
 										distance0 = newDistance;
-										closestHash = hash;
+										closestHash = hash2D;
 								}
 								zPrimed += _PrimeZ;
 							}
@@ -1777,19 +1779,22 @@ function FastNoiseLite(_seed) constructor {
 							zPrimed = zPrimedBase;
 							
 							for (zi = zr - 1; zi <= zr + 1; zi++) {
-								hash = _HashR3(_seed, xPrimed, yPrimed, zPrimed);
-								idx = hash & (255 << 2);
-								
-								vecX = xi - _x + _RandVecs3D[idx] * cellularJitter;
-								vecY = yi - _y + _RandVecs3D[idx | 1] * cellularJitter;
-								vecZ = zi - _z + _RandVecs3D[idx | 2] * cellularJitter;
+								hash2D = _HashR2(_seed, xPrimed, yPrimed);
+								idx2D = hash2D & (255 << 1);
+
+								vecX = xi - _x + _RandVecs2D[idx2D] * cellularJitter;
+								vecY = yi - _y + _RandVecs2D[idx2D | 1] * cellularJitter;
+
+								hashZ = hash2D ^ zPrimed;
+								idxZ = hashZ & (255 << 1);
+								vecZ = zi - _z + _RandVecs2D[idxZ] * cellularJitter;
 								
 								newDistance = abs(vecX) + abs(vecY) + abs(vecZ);
 
 								distance1 = max(min(distance1, newDistance), distance0);
 								if (newDistance < distance0) {
 										distance0 = newDistance;
-										closestHash = hash;
+										closestHash = hash2D;
 								}
 								zPrimed += _PrimeZ;
 							}
@@ -1806,12 +1811,15 @@ function FastNoiseLite(_seed) constructor {
 							zPrimed = zPrimedBase;
 
 							for (zi = zr - 1; zi <= zr + 1; zi++) {
-								hash = _HashR3(_seed, xPrimed, yPrimed, zPrimed);
-								idx = hash & (255 << 2);
+								hash2D = _HashR2(_seed, xPrimed, yPrimed);
+								idx2D = hash2D & (255 << 1);
 
-								vecX = xi - _x + _RandVecs3D[idx] * cellularJitter;
-								vecY = yi - _y + _RandVecs3D[idx | 1] * cellularJitter;
-								vecZ = zi - _z + _RandVecs3D[idx | 2] * cellularJitter;
+								vecX = xi - _x + _RandVecs2D[idx2D] * cellularJitter;
+								vecY = yi - _y + _RandVecs2D[idx2D | 1] * cellularJitter;
+
+								hashZ = hash2D ^ zPrimed;
+								idxZ = hashZ & (255 << 1);
+								vecZ = zi - _z + _RandVecs2D[idxZ] * cellularJitter;
 
 								newDistance =
 									abs(vecX) +
@@ -1822,7 +1830,7 @@ function FastNoiseLite(_seed) constructor {
 								distance1 = max(min(distance1, newDistance), distance0);
 								if (newDistance < distance0) {
 										distance0 = newDistance;
-										closestHash = hash;
+										closestHash = hash2D;
 								}
 								zPrimed += _PrimeZ;
 							}

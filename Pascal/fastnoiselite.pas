@@ -1609,7 +1609,7 @@ Begin
     distance1 := MaxSingle;
     closestHash := 0;
 
-    cellularJitter := 0.39614353 * state^.cellular_jitter_mod;
+    cellularJitter := 0.43701595 * state^.cellular_jitter_mod;
 
     xPrimed := (xr - 1) * PRIME_X;
     yPrimedBase := (yr - 1) * PRIME_Y;
@@ -1627,12 +1627,13 @@ Begin
 
                 for zi := zr - 1 to zr + 1 do
                 Begin
-                    hash := _fnlHash3D(seed, xPrimed, yPrimed, zPrimed);
-                    idx := hash and (255 shl 2);
-
-                    vecX := (xi - x) + RAND_VECS_3D[idx] * cellularJitter;
-                    vecY := (yi - y) + RAND_VECS_3D[idx or 1] * cellularJitter;
-                    vecZ := (zi - z) + RAND_VECS_3D[idx or 2] * cellularJitter;
+                    hash2D := _fnlHash2D(seed, xPrimed, yPrimed);
+                    idx2D := hash2D and (255 shl 1);
+                    vecX := (xi - x) + RAND_VECS_2D[idx2D] * cellularJitter;
+                    vecY := (yi - y) + RAND_VECS_2D[idx2D or 1] * cellularJitter;
+                    hashZ := hash2D xor zPrimed;
+                    idxZ := hashZ and (255 shl 1);
+                    vecZ := (zi - z) + RAND_VECS_2D[idxZ] * cellularJitter;
 
                     newDistance := vecX * vecX + vecY * vecY + vecZ * vecZ;
 
@@ -1659,12 +1660,13 @@ Begin
 
                 for zi := zr - 1 to zr + 1 do
                 Begin
-                    hash := _fnlHash3D(seed, xPrimed, yPrimed, zPrimed);
-                    idx := hash and (255 shl 2);
-
-                    vecX := (xi - x) + RAND_VECS_3D[idx] * cellularJitter;
-                    vecY := (yi - y) + RAND_VECS_3D[idx or 1] * cellularJitter;
-                    vecZ := (zi - z) + RAND_VECS_3D[idx or 2] * cellularJitter;
+                    hash2D := _fnlHash2D(seed, xPrimed, yPrimed);
+                    idx2D := hash2D and (255 shl 1);
+                    vecX := (xi - x) + RAND_VECS_2D[idx2D] * cellularJitter;
+                    vecY := (yi - y) + RAND_VECS_2D[idx2D or 1] * cellularJitter;
+                    hashZ := hash2D xor zPrimed;
+                    idxZ := hashZ and (255 shl 1);
+                    vecZ := (zi - z) + RAND_VECS_2D[idxZ] * cellularJitter;
 
                     newDistance := Abs(vecX) + Abs(vecY) + Abs(vecZ);
 
@@ -1691,12 +1693,13 @@ Begin
 
                 for zi := zr - 1 to zr + 1 do
                 Begin
-                    hash := _fnlHash3D(seed, xPrimed, yPrimed, zPrimed);
-                    idx := hash and (255 shl 2);
-
-                    vecX := (xi - x) + RAND_VECS_3D[idx] * cellularJitter;
-                    vecY := (yi - y) + RAND_VECS_3D[idx or 1] * cellularJitter;
-                    vecZ := (zi - z) + RAND_VECS_3D[idx or 2] * cellularJitter;
+                    hash2D := _fnlHash2D(seed, xPrimed, yPrimed);
+                    idx2D := hash2D and (255 shl 1);
+                    vecX := (xi - x) + RAND_VECS_2D[idx2D] * cellularJitter;
+                    vecY := (yi - y) + RAND_VECS_2D[idx2D or 1] * cellularJitter;
+                    hashZ := hash2D xor zPrimed;
+                    idxZ := hashZ and (255 shl 1);
+                    vecZ := (zi - z) + RAND_VECS_2D[idxZ] * cellularJitter;
 
                     newDistance := (Abs(vecX) + Abs(vecY) + Abs(vecZ)) + (vecX * vecX + vecY * vecY + vecZ * vecZ);
 
@@ -1998,7 +2001,6 @@ begin
         _fnlSingleDomainWarpBasicGrid3D(seed, amp, freq, x, y, z, xp, yp, zp);
      end;
 end;
-
 
 
 // Domain Warp Single Wrapper
